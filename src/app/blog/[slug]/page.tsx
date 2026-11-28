@@ -58,6 +58,13 @@ export async function generateMetadata({
 
 function getMatchingCategoryForBlog(category: string, slug: string) {
   const norm = (category + " " + slug).toLowerCase();
+  if (norm.includes("foot") || norm.includes("ankle") || norm.includes("heel") || norm.includes("plantar")) {
+    return {
+      name: "Non-Surgical Joint Care & PRP",
+      treatmentUrl: "/treatments/category/non-surgical",
+      recoveryUrl: "/recovery-guide/prp-recovery",
+    };
+  }
   if (norm.includes("shoulder")) {
     return {
       name: "Shoulder & Arm Care",
