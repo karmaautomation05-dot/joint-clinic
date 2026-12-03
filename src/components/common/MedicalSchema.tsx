@@ -2,6 +2,7 @@ import { DOCTOR_DATA } from "@/data/doctor";
 import { CLINIC_LOCATIONS, PRIMARY_CONTACT } from "@/data/clinics";
 import { GENERAL_FAQS } from "@/data/faqs";
 import { TREATMENTS } from "@/data/treatments";
+import JsonLd from "@/components/common/JsonLd";
 
 export default function MedicalSchema() {
   const schema = {
@@ -327,10 +328,5 @@ export default function MedicalSchema() {
     ],
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
+  return <JsonLd data={schema} />;
 }

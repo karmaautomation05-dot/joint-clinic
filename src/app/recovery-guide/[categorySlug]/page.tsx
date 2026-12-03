@@ -24,18 +24,9 @@ import { RECOVERY_GUIDES, CategoryRecoveryGuide } from "@/data/recoveryGuides";
 import { TREATMENT_CATEGORIES } from "@/data/treatments";
 import { PRIMARY_CONTACT } from "@/data/clinics";
 import { getRelatedBlogsForCategory } from "@/data/blogs";
-import dynamic from "next/dynamic";
+import JointAnatomy3D from "@/components/common/JointAnatomy3DWrapper";
+import JsonLd from "@/components/common/JsonLd";
 import { getAnatomyType } from "@/utils/anatomy";
-
-const JointAnatomy3D = dynamic(() => import("@/components/common/JointAnatomy3D"), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-[460px] sm:h-[520px] rounded-3xl bg-white border border-slate-200 flex flex-col items-center justify-center gap-3 shadow-sm">
-      <div className="w-12 h-12 rounded-full border-2 border-brand-500/20 border-t-brand-600 animate-spin" />
-      <span className="text-xs text-slate-500 font-mono">Loading 3D Recovery &amp; Joint Model...</span>
-    </div>
-  ),
-});
 
 const ICON_MAP: Record<string, typeof Bone> = {
   Bone: Bone,
@@ -87,9 +78,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { categorySlug: string };
+  params: Promise<{ categorySlug: string }>;
 }): Promise<Metadata> {
-  const guide = getGuideBySlug(params.categorySlug);
+  const { categorySlug } = await params;
+  const guide = getGuideBySlug(categorySlug);
   if (!guide) return {};
 
   return {
@@ -117,12 +109,13 @@ export async function generateMetadata({
   };
 }
 
-export default function DedicatedRecoveryCategoryPage({
+export default async function DedicatedRecoveryCategoryPage({
   params,
 }: {
-  params: { categorySlug: string };
+  params: Promise<{ categorySlug: string }>;
 }) {
-  const guide = getGuideBySlug(params.categorySlug);
+  const { categorySlug } = await params;
+  const guide = getGuideBySlug(categorySlug);
 
   if (!guide) {
     notFound();
@@ -186,10 +179,7 @@ export default function DedicatedRecoveryCategoryPage({
 
   return (
     <div className="bg-white pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <JsonLd data={schema} />
 
       {/* Recovery Hero Header */}
       <section className="bg-gradient-to-br from-[#059B8F] to-[#0A7C97] text-white py-16 lg:py-20 relative overflow-hidden">
@@ -273,7 +263,7 @@ export default function DedicatedRecoveryCategoryPage({
 
         {/* Interactive 3D Joint & Bone Recovery Model */}
         <JointAnatomy3D
-          type={getAnatomyType(params.categorySlug)}
+          type={getAnatomyType(categorySlug)}
           isRecovery={true}
           title={`${guide.title} • 3D Recovery & Healing Model`}
           subtitle={`Interactive 3D visualization for ${guide.title}. Inspect reconstructed bone alignment, Day-1 load transfer points, and tissue recovery milestones.`}

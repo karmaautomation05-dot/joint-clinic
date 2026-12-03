@@ -23,18 +23,9 @@ import {
 import { TREATMENT_CATEGORIES, TreatmentCategory, TREATMENTS } from "@/data/treatments";
 import { getRelatedBlogsForCategory } from "@/data/blogs";
 import { PRIMARY_CONTACT } from "@/data/clinics";
-import dynamic from "next/dynamic";
+import JointAnatomy3D from "@/components/common/JointAnatomy3DWrapper";
+import JsonLd from "@/components/common/JsonLd";
 import { getAnatomyType } from "@/utils/anatomy";
-
-const JointAnatomy3D = dynamic(() => import("@/components/common/JointAnatomy3D"), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-[460px] sm:h-[520px] rounded-3xl bg-white border border-slate-200 flex flex-col items-center justify-center gap-3 shadow-sm">
-      <div className="w-12 h-12 rounded-full border-2 border-brand-500/20 border-t-brand-600 animate-spin" />
-      <span className="text-xs text-slate-500 font-mono">Loading 3D Joint Anatomy &amp; Reconstruction...</span>
-    </div>
-  ),
-});
 
 const ICON_MAP: Record<string, typeof Bone> = {
   Bone: Bone,
@@ -69,9 +60,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { categorySlug: string };
+  params: Promise<{ categorySlug: string }>;
 }): Promise<Metadata> {
-  const category = getCategoryBySlug(params.categorySlug);
+  const { categorySlug } = await params;
+  const category = getCategoryBySlug(categorySlug);
   if (!category) return {};
 
   return {
@@ -100,12 +92,13 @@ export async function generateMetadata({
   };
 }
 
-export default function TreatmentCategoryPage({
+export default async function TreatmentCategoryPage({
   params,
 }: {
-  params: { categorySlug: string };
+  params: Promise<{ categorySlug: string }>;
 }) {
-  const category = getCategoryBySlug(params.categorySlug);
+  const { categorySlug } = await params;
+  const category = getCategoryBySlug(categorySlug);
 
   if (!category) {
     notFound();
@@ -197,10 +190,7 @@ export default function TreatmentCategoryPage({
 
   return (
     <div className="bg-white pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <JsonLd data={schema} />
 
       {/* Category Hero Header */}
       <section className="bg-gradient-to-br from-[#059B8F] to-[#0A7C97] text-white py-16 lg:py-20 relative overflow-hidden">
@@ -282,7 +272,7 @@ export default function TreatmentCategoryPage({
 
         {/* Interactive 3D Anatomy & Surgical Reconstruction Specific to Category */}
         <JointAnatomy3D
-          type={getAnatomyType(params.categorySlug)}
+          type={getAnatomyType(categorySlug)}
           title={`Interactive 3D ${category.name} Reconstruction`}
           subtitle={`Explore bone landmarks, surgical reconstructions, and internal fixation specific to ${category.name}. Rotate 360° with mouse or touch.`}
         />

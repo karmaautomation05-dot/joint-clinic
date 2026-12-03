@@ -18,17 +18,8 @@ import {
 } from "lucide-react";
 import { RECOVERY_GUIDES } from "@/data/recoveryGuides";
 import { PRIMARY_CONTACT } from "@/data/clinics";
-import dynamic from "next/dynamic";
-
-const JointAnatomy3D = dynamic(() => import("@/components/common/JointAnatomy3D"), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-[460px] sm:h-[520px] rounded-3xl bg-white border border-slate-200 flex flex-col items-center justify-center gap-3 shadow-sm">
-      <div className="w-12 h-12 rounded-full border-2 border-brand-500/20 border-t-brand-600 animate-spin" />
-      <span className="text-xs text-slate-500 font-mono">Loading 3D Patient Joint Recovery Explorer...</span>
-    </div>
-  ),
-});
+import JointAnatomy3D from "@/components/common/JointAnatomy3DWrapper";
+import JsonLd from "@/components/common/JsonLd";
 
 const ICON_MAP: Record<string, typeof Bone> = {
   Bone: Bone,
@@ -156,10 +147,7 @@ export default function RecoveryGuideIndexPage() {
 
   return (
     <div className="bg-white pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <JsonLd data={schema} />
 
       {/* Hero Header */}
       <section className="bg-gradient-to-br from-[#059B8F] to-[#0A7C97] text-white py-12 sm:py-16 lg:py-20 relative overflow-hidden">

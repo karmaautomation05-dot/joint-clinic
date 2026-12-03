@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Play, Star, Quote, ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { VIDEO_TESTIMONIALS, PATIENT_REVIEWS } from "@/data/testimonials";
 
 export default function VideoTestimonials() {
@@ -45,11 +46,12 @@ export default function VideoTestimonials() {
                     onClick={() => setActiveVideoId(video.youtubeId)}
                     className="relative w-full h-full"
                   >
-                    <img
+                    <Image
                       src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
                       alt={video.patientName}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                     />
                     <div className="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/10 transition-colors flex items-center justify-center">
                       <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-brand-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">

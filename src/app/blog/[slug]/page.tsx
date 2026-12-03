@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { BLOG_POSTS, BlogPost } from "@/data/blogs";
 import { PRIMARY_CONTACT } from "@/data/clinics";
+import JsonLd from "@/components/common/JsonLd";
 
 export async function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({
@@ -26,21 +27,22 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+  const { slug } = await params;
+  const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) return {};
 
   return {
     title: `${post.title} | Dr. Gaurav Bhargava`,
     description: post.excerpt,
     alternates: {
-      canonical: `https://jointclinic.in/blog/${params.slug}`,
+      canonical: `https://jointclinic.in/blog/${slug}`,
     },
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      url: `https://jointclinic.in/blog/${params.slug}`,
+      url: `https://jointclinic.in/blog/${slug}`,
       type: "article",
       publishedTime: post.date,
       authors: [post.author],
@@ -100,12 +102,13 @@ function getMatchingCategoryForBlog(category: string, slug: string) {
   };
 }
 
-export default function BlogPostPage({
+export default async function BlogPostPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+  const { slug } = await params;
+  const post = BLOG_POSTS.find((p) => p.slug === slug);
 
   if (!post) {
     notFound();
@@ -180,10 +183,7 @@ export default function BlogPostPage({
 
   return (
     <article className="bg-white pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <JsonLd data={schema} />
       {/* Blog Article Header */}
       <section className="bg-gradient-to-br from-[#059B8F] to-[#0A7C97] text-white py-12 sm:py-16 lg:py-20 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"></div>

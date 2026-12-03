@@ -26,7 +26,7 @@ export default function AppointmentForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    window.open(whatsappLink, '_blank')
+    window.open(whatsappLink, '_blank', 'noopener,noreferrer')
   }
 
   return (

@@ -21,18 +21,9 @@ import {
 import { TREATMENTS, TREATMENT_CATEGORIES } from "@/data/treatments";
 import { getRelatedBlogsForTreatment } from "@/data/blogs";
 import { PRIMARY_CONTACT } from "@/data/clinics";
-import dynamic from "next/dynamic";
+import JointAnatomy3D from "@/components/common/JointAnatomy3DWrapper";
+import JsonLd from "@/components/common/JsonLd";
 import { getAnatomyType } from "@/utils/anatomy";
-
-const JointAnatomy3D = dynamic(() => import("@/components/common/JointAnatomy3D"), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-[460px] sm:h-[520px] rounded-3xl bg-white border border-slate-200 flex flex-col items-center justify-center gap-3 shadow-sm">
-      <div className="w-12 h-12 rounded-full border-2 border-brand-500/20 border-t-brand-600 animate-spin" />
-      <span className="text-xs text-slate-500 font-mono">Loading 3D Joint Reconstruction...</span>
-    </div>
-  ),
-});
 
 const ICON_MAP: Record<string, typeof Bone> = {
   Bone: Bone,
@@ -60,9 +51,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const treatment = getTreatmentBySlug(params.slug);
+  const { slug } = await params;
+  const treatment = getTreatmentBySlug(slug);
   if (!treatment) return {};
 
   return {
@@ -79,12 +71,12 @@ export async function generateMetadata({
       "Orthopedic Surgeon Kanpur",
     ],
     alternates: {
-      canonical: `https://jointclinic.in/treatments/${params.slug}`,
+      canonical: `https://jointclinic.in/treatments/${slug}`,
     },
     openGraph: {
       title: `${treatment.title} in Kanpur | Dr. Gaurav Bhargava`,
       description: treatment.shortDesc,
-      url: `https://jointclinic.in/treatments/${params.slug}`,
+      url: `https://jointclinic.in/treatments/${slug}`,
       siteName: "Joint Clinic Kanpur",
       images: [
         {
@@ -104,16 +96,18 @@ export async function generateMetadata({
   };
 }
 
-export default function TreatmentDetailPage({
+export default async function TreatmentDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  if (TREATMENT_CATEGORIES.some((c) => c.id === params.slug)) {
-    redirect(`/treatments/category/${params.slug}`);
+  const { slug } = await params;
+
+  if (TREATMENT_CATEGORIES.some((c) => c.id === slug)) {
+    redirect(`/treatments/category/${slug}`);
   }
 
-  const treatment = getTreatmentBySlug(params.slug);
+  const treatment = getTreatmentBySlug(slug);
 
   if (!treatment) {
     notFound();
@@ -182,10 +176,7 @@ export default function TreatmentDetailPage({
 
   return (
     <div className="bg-white pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <JsonLd data={schema} />
       {/* Hero Header */}
       <section className="bg-gradient-to-br from-[#059B8F] to-[#0A7C97] text-white py-12 sm:py-16 lg:py-20 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
@@ -421,7 +412,7 @@ export default function TreatmentDetailPage({
                         href={`/blog/${b.slug}`}
                         className="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-[#059B8F] hover:text-[#0A7C97] flex items-center justify-between group/link"
                       >
-                        <span>Read Doctor's Clinical Guide</span>
+                        <span>Read Doctor&apos;s Clinical Guide</span>
                         <ArrowRight size={13} className="group-hover/link:translate-x-1 transition-transform" />
                       </Link>
                     </article>

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { CLINIC_LOCATIONS, PRIMARY_CONTACT } from "@/data/clinics";
+import JsonLd from "@/components/common/JsonLd";
 
 export const metadata: Metadata = {
   title: "Orthopedic Clinic & Hospital in Kanpur | Dr. Gaurav Bhargava | Locations",
@@ -96,10 +97,7 @@ export default function ContactPage() {
 
   return (
     <div className="bg-white pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <JsonLd data={schema} />
       {/* Header */}
       <section className="bg-gradient-to-br from-[#059B8F] to-[#0A7C97] text-white py-12 sm:py-16 lg:py-20 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"></div>

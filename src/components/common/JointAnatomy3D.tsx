@@ -165,6 +165,12 @@ export default function JointAnatomy3D({
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   const [activeType, setActiveType] = useState<AnatomyType>(initialType)
+  const [prevInitialType, setPrevInitialType] = useState<AnatomyType>(initialType)
+  if (initialType !== prevInitialType) {
+    setPrevInitialType(initialType)
+    setActiveType(initialType)
+  }
+
   const [cameraView, setCameraView] = useState<'joint' | 'skeleton'>('joint')
   const [viewMode, setViewMode] = useState<'surgical' | 'biological'>(isRecovery ? 'biological' : 'surgical')
   const [visualTheme, setVisualTheme] = useState<'studio' | 'radiograph'>('studio')
@@ -177,15 +183,11 @@ export default function JointAnatomy3D({
     return (viewMode === 'biological' || isRecovery) ? list.recovery : list.surgical
   }, [activeType, viewMode, isRecovery])
 
-  const [activeCallout, setActiveCallout] = useState<CalloutPoint>(callouts[0])
-
-  useEffect(() => {
-    setActiveCallout(callouts[0])
-  }, [callouts])
-
-  useEffect(() => {
-    setActiveType(initialType)
-  }, [initialType])
+  const [rawActiveCallout, setActiveCallout] = useState<CalloutPoint>(callouts[0])
+  const activeCallout = useMemo(
+    () => callouts.find((c) => c.id === rawActiveCallout.id) ?? callouts[0],
+    [callouts, rawActiveCallout]
+  )
 
   const stateRef = useRef<{
     setMode?: (mode: 'surgical' | 'biological') => void

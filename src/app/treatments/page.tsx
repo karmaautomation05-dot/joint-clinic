@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { TREATMENT_CATEGORIES } from "@/data/treatments";
 import { RECOVERY_GUIDES } from "@/data/recoveryGuides";
+import JsonLd from "@/components/common/JsonLd";
 import { PRIMARY_CONTACT } from "@/data/clinics";
 
 const ICON_MAP: Record<string, typeof Bone> = {
@@ -86,11 +87,9 @@ export default function TreatmentsPage() {
   const [activeTab, setActiveTab] = useState<"treatments" | "recovery">("treatments");
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("tab") === "recovery" || window.location.hash === "#recovery") {
-        setActiveTab("recovery");
-      }
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tab") === "recovery" || window.location.hash === "#recovery") {
+      queueMicrotask(() => setActiveTab("recovery"));
     }
   }, []);
 
@@ -148,10 +147,7 @@ export default function TreatmentsPage() {
 
   return (
     <div className="bg-white pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <JsonLd data={schema} />
       {/* Hero Header */}
       <section className="bg-gradient-to-br from-[#059B8F] to-[#0A7C97] text-white py-12 sm:py-16 lg:py-20 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
