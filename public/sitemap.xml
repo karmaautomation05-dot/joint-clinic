@@ -679,7 +679,13 @@
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
-  <url>
+    <url>
+    <loc>https://jointclinic.in/blog/neck-pain-stiffness-causes-treatment</loc>
+    <lastmod>2026-12-07T12:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
     <loc>https://jointclinic.in/blog/heel-pain-first-steps-in-morning</loc>
     <lastmod>2026-11-25T12:00:00.000Z</lastmod>
     <changefreq>monthly</changefreq>
