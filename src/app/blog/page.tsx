@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   description:
     "Evidence-based clinical guides and patient recovery articles on knee replacements, arthritis, slipped disc vs spasm, and joint longevity by Dr. Gaurav Bhargava.",
   alternates: {
-    canonical: "https://jointclinic.in/blog",
+    canonical: "https://jointclinickanpur.com/blog",
   },
   openGraph: {
     title: "Orthopaedic Health Library & Recovery Guides | Joint Clinic",
     description:
       "Expert articles on knee replacements, hip AVN, arthritis prevention, and spinal ergonomics by Dr. Gaurav Bhargava in Kanpur.",
-    url: "https://jointclinic.in/blog",
+    url: "https://jointclinickanpur.com/blog",
     images: [
       {
         url: "/images/blogs/blog_arthritis.png",

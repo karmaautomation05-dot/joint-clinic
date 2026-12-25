@@ -103,19 +103,19 @@ export default function TreatmentsPage() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://jointclinic.in",
+            item: "https://jointclinickanpur.com",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Treatments & Recovery",
-            item: "https://jointclinic.in/treatments",
+            item: "https://jointclinickanpur.com/treatments",
           },
         ],
       },
       {
         "@type": "MedicalWebPage",
-        "@id": "https://jointclinic.in/treatments#webpage",
+        "@id": "https://jointclinickanpur.com/treatments#webpage",
         name: "Bone, Joint & Fracture Treatment & Recovery in Kanpur — Dr. Gaurav Bhargava",
         description:
           "Explore 7 clinical orthopedic categories covering 24+ specialized treatments and step-by-step rehabilitation recovery guides by Dr. Gaurav Bhargava in Kanpur.",
@@ -126,13 +126,13 @@ export default function TreatmentsPage() {
             position: idx + 1,
             name: cat.name,
             description: cat.description,
-            url: `https://jointclinic.in/treatments/category/${cat.id}`,
+            url: `https://jointclinickanpur.com/treatments/category/${cat.id}`,
           })),
         },
       },
       {
         "@type": "FAQPage",
-        "@id": "https://jointclinic.in/treatments#faq",
+        "@id": "https://jointclinickanpur.com/treatments#faq",
         mainEntity: TREATMENTS_FAQS.map((faq) => ({
           "@type": "Question",
           name: faq.q,

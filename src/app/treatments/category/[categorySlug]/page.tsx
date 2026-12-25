@@ -79,12 +79,12 @@ export async function generateMetadata({
       "Orthopedic Surgeon Kanpur",
     ],
     alternates: {
-      canonical: `https://jointclinic.in/treatments/category/${category.id}`,
+      canonical: `https://jointclinickanpur.com/treatments/category/${category.id}`,
     },
     openGraph: {
       title: `${category.name} | Joint Clinic Kanpur`,
       description: `${category.tagline}. Expert procedures by Dr. Gaurav Bhargava.`,
-      url: `https://jointclinic.in/treatments/category/${category.id}`,
+      url: `https://jointclinickanpur.com/treatments/category/${category.id}`,
       siteName: "Joint Clinic Kanpur",
       locale: "en_IN",
       type: "website",
@@ -123,25 +123,25 @@ export default async function TreatmentCategoryPage({
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://jointclinic.in",
+            item: "https://jointclinickanpur.com",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Treatments",
-            item: "https://jointclinic.in/treatments",
+            item: "https://jointclinickanpur.com/treatments",
           },
           {
             "@type": "ListItem",
             position: 3,
             name: category.name,
-            item: `https://jointclinic.in/treatments/category/${category.id}`,
+            item: `https://jointclinickanpur.com/treatments/category/${category.id}`,
           },
         ],
       },
       {
         "@type": "MedicalWebPage",
-        "@id": `https://jointclinic.in/treatments/category/${category.id}#webpage`,
+        "@id": `https://jointclinickanpur.com/treatments/category/${category.id}#webpage`,
         name: `${category.name} in Kanpur | Dr. Gaurav Bhargava | Joint Clinic`,
         description: category.description,
         mainEntity: {
@@ -151,13 +151,13 @@ export default async function TreatmentCategoryPage({
             position: idx + 1,
             name: item.name,
             description: item.shortDesc,
-            url: `https://jointclinic.in/treatments/${item.slug}`,
+            url: `https://jointclinickanpur.com/treatments/${item.slug}`,
           })),
         },
       },
       {
         "@type": "FAQPage",
-        "@id": `https://jointclinic.in/treatments/category/${category.id}#faq`,
+        "@id": `https://jointclinickanpur.com/treatments/category/${category.id}#faq`,
         mainEntity: [
           {
             "@type": "Question",

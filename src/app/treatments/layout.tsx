@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     "Orthopedic Doctor Near Me",
   ],
   alternates: {
-    canonical: "https://jointclinic.in/treatments",
+    canonical: "https://jointclinickanpur.com/treatments",
   },
   openGraph: {
     title: "Bone, Joint & Fracture Treatment in Kanpur | Joint Clinic",
     description:
       "Expert orthopedic care by Dr. Gaurav Bhargava: knee & hip replacement, sports injury arthroscopy, arthritis care, and 24/7 fracture trauma in Kanpur.",
-    url: "https://jointclinic.in/treatments",
+    url: "https://jointclinickanpur.com/treatments",
     siteName: "Joint Clinic Kanpur",
     images: [
       {

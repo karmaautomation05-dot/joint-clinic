@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     "Bone Specialist in Kanpur",
   ],
   alternates: {
-    canonical: "https://jointclinic.in/testimonials",
+    canonical: "https://jointclinickanpur.com/testimonials",
   },
   openGraph: {
     title: "Patient Reviews & Recovery Stories | Joint Clinic Kanpur",
     description:
       "Real patient experiences and verified surgical outcomes from Dr. Gaurav Bhargava's orthopedic patients in Kanpur.",
-    url: "https://jointclinic.in/testimonials",
+    url: "https://jointclinickanpur.com/testimonials",
     siteName: "Joint Clinic Kanpur",
   },
 };

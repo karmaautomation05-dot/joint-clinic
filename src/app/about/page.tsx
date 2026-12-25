@@ -49,13 +49,13 @@ export const metadata: Metadata = {
     "Maulana Azad Medical College Orthopedic Doctor",
   ],
   alternates: {
-    canonical: "https://jointclinic.in/about",
+    canonical: "https://jointclinickanpur.com/about",
   },
   openGraph: {
     title: "About Dr. Gaurav Bhargava | Best Orthopedic Doctor in Kanpur",
     description:
       "MBBS, MS (Orthopaedics), Ex-Senior Resident MAMC New Delhi. Over 20 years of excellence as Kanpur's leading bone specialist and joint replacement surgeon.",
-    url: "https://jointclinic.in/about",
+    url: "https://jointclinickanpur.com/about",
     siteName: "Joint Clinic Kanpur",
     images: [
       {
@@ -85,21 +85,21 @@ export default function AboutPage() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://jointclinic.in",
+            item: "https://jointclinickanpur.com",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "About Dr. Gaurav Bhargava",
-            item: "https://jointclinic.in/about",
+            item: "https://jointclinickanpur.com/about",
           },
         ],
       },
       {
         "@type": "ProfilePage",
-        "@id": "https://jointclinic.in/about#webpage",
+        "@id": "https://jointclinickanpur.com/about#webpage",
         name: "About Dr. Gaurav Bhargava | Senior Orthopaedic Surgeon Kanpur",
-        mainEntity: { "@id": "https://jointclinic.in/#physician" },
+        mainEntity: { "@id": "https://jointclinickanpur.com/#physician" },
       },
     ],
   };

@@ -71,12 +71,12 @@ export async function generateMetadata({
       "Orthopedic Surgeon Kanpur",
     ],
     alternates: {
-      canonical: `https://jointclinic.in/treatments/${slug}`,
+      canonical: `https://jointclinickanpur.com/treatments/${slug}`,
     },
     openGraph: {
       title: `${treatment.title} in Kanpur | Dr. Gaurav Bhargava`,
       description: treatment.shortDesc,
-      url: `https://jointclinic.in/treatments/${slug}`,
+      url: `https://jointclinickanpur.com/treatments/${slug}`,
       siteName: "Joint Clinic Kanpur",
       images: [
         {
@@ -121,16 +121,16 @@ export default async function TreatmentDetailPage({
     "@graph": [
       {
         "@type": "MedicalProcedure",
-        "@id": `https://jointclinic.in/treatments/${treatment.slug}#procedure`,
+        "@id": `https://jointclinickanpur.com/treatments/${treatment.slug}#procedure`,
         name: treatment.title,
         description: treatment.shortDesc,
         procedureType: "SurgicalProcedure",
         performer: {
-          "@id": "https://jointclinic.in/#physician",
+          "@id": "https://jointclinickanpur.com/#physician",
         },
         location: [
-          { "@id": "https://jointclinic.in/#swaroop-nagar" },
-          { "@id": "https://jointclinic.in/#kidwai-nagar" },
+          { "@id": "https://jointclinickanpur.com/#swaroop-nagar" },
+          { "@id": "https://jointclinickanpur.com/#kidwai-nagar" },
         ],
       },
       {
@@ -140,19 +140,19 @@ export default async function TreatmentDetailPage({
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://jointclinic.in",
+            item: "https://jointclinickanpur.com",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Treatments",
-            item: "https://jointclinic.in/treatments",
+            item: "https://jointclinickanpur.com/treatments",
           },
           {
             "@type": "ListItem",
             position: 3,
             name: treatment.title,
-            item: `https://jointclinic.in/treatments/${treatment.slug}`,
+            item: `https://jointclinickanpur.com/treatments/${treatment.slug}`,
           },
         ],
       },
@@ -162,7 +162,7 @@ export default async function TreatmentDetailPage({
   if (treatment.faqs && treatment.faqs.length > 0) {
     (schema["@graph"] as any[]).push({
       "@type": "FAQPage",
-      "@id": `https://jointclinic.in/treatments/${treatment.slug}#faq`,
+      "@id": `https://jointclinickanpur.com/treatments/${treatment.slug}#faq`,
       mainEntity: treatment.faqs.map((faq) => ({
         "@type": "Question",
         name: faq.q,
