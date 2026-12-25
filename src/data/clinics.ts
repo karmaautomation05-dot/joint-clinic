@@ -111,7 +111,7 @@ export const PRIMARY_CONTACT = {
   emergencyPhone: "+917309038872",
   emergencyPhoneDisplay: "+91 73090 38872 (24x7)",
   whatsapp: "917309038872",
-  email: "care@jointclinic.in",
+  email: "drgauravbhargava@jointclinickanpur.com",
   instagram: "https://www.instagram.com/jointclinic_dr.gauravbhargava/",
   justdial: "https://www.justdial.com/Kanpur/Dr-Gaurav-Bhargava-Khalasi-Lines/0512PX512-X512-230826172245-T8L3_BZDET",
 };
