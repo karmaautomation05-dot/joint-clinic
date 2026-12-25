@@ -5,13 +5,13 @@ export const metadata: Metadata = {
   description:
     "Comprehensive patient recovery guides for knee replacement, hip surgery, ACL tear, shoulder, spine, fractures, and PRP therapy by Dr. Gaurav Bhargava in Kanpur. Step-by-step healing timelines in simple language.",
   alternates: {
-    canonical: "https://jointclinic.in/recovery-guide",
+    canonical: "https://jointclinickanpur.com/recovery-guide",
   },
   openGraph: {
     title: "Patient Recovery Guides & Healing Milestones | Joint Clinic Kanpur",
     description:
       "Simple, comforting recovery timelines across knee, hip, ACL, shoulder, spine, fractures, and non-surgical treatments. Practical home prep and phase-by-phase milestones.",
-    url: "https://jointclinic.in/recovery-guide",
+    url: "https://jointclinickanpur.com/recovery-guide",
     images: [
       {
         url: "/images/blogs/blog_knee_rehab.png",

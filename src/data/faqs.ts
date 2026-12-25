@@ -58,6 +58,6 @@ export const GENERAL_FAQS: FAQItem[] = [
   {
     category: "Appointment",
     q: "How can I book an appointment with Dr. Gaurav Bhargava?",
-    a: "You can book an appointment online at https://jointclinic.in/appointment or call/WhatsApp our dedicated clinical care team directly at +91 73090 38872. Walk-ins are also welcome during OPD hours at Swaroop Nagar (4-7 PM) and Kidwai Nagar (10 AM-2 PM).",
+    a: "You can book an appointment online at https://jointclinickanpur.com/appointment or call/WhatsApp our dedicated clinical care team directly at +91 73090 38872. Walk-ins are also welcome during OPD hours at Swaroop Nagar (4-7 PM) and Kidwai Nagar (10 AM-2 PM).",
   },
 ];

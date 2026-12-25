@@ -11,8 +11,8 @@ export default function MedicalSchema() {
       // 1. WebSite Schema (Enables Google Sitelinks Search Box & Entity Graph)
       {
         "@type": "WebSite",
-        "@id": "https://jointclinic.in/#website",
-        url: "https://jointclinic.in",
+        "@id": "https://jointclinickanpur.com/#website",
+        url: "https://jointclinickanpur.com",
         name: "Joint Clinic Kanpur — Best Orthopedic Doctor & Surgeon",
         alternateName: [
           "Joint Clinic",
@@ -30,14 +30,14 @@ export default function MedicalSchema() {
         ],
         description:
           "Kanpur's Premier Centre of Arthroplasty, Arthroscopy, Bone Fracture Treatment & Joint Preservation led by Dr. Gaurav Bhargava (MAMC New Delhi).",
-        image: "https://jointclinic.in/images/logo.png",
-        publisher: { "@id": "https://jointclinic.in/#physician" },
+        image: "https://jointclinickanpur.com/images/logo.png",
+        publisher: { "@id": "https://jointclinickanpur.com/#physician" },
         inLanguage: "en-IN",
         potentialAction: {
           "@type": "SearchAction",
           target: {
             "@type": "EntryPoint",
-            urlTemplate: "https://jointclinic.in/treatments?search={search_term_string}",
+            urlTemplate: "https://jointclinickanpur.com/treatments?search={search_term_string}",
           },
           "query-input": "required name=search_term_string",
         },
@@ -46,12 +46,12 @@ export default function MedicalSchema() {
       // 2. MedicalWebPage Schema with Speakable Specification for Voice AI
       {
         "@type": "MedicalWebPage",
-        "@id": "https://jointclinic.in/#webpage",
-        url: "https://jointclinic.in",
+        "@id": "https://jointclinickanpur.com/#webpage",
+        url: "https://jointclinickanpur.com",
         name: "Best Orthopedic Doctor & Surgeon in Kanpur | Bone & Joint Treatment",
         description:
           "Delhi-standard joint replacement, knee replacement surgery, hip replacement, keyhole sports arthroscopy, PRP therapy, and 24/7 emergency fracture trauma in Kanpur by Dr. Gaurav Bhargava.",
-        about: { "@id": "https://jointclinic.in/#physician" },
+        about: { "@id": "https://jointclinickanpur.com/#physician" },
         specialty: "https://schema.org/Orthopedic",
         speakable: {
           "@type": "SpeakableSpecification",
@@ -62,15 +62,15 @@ export default function MedicalSchema() {
       // 3. Lead Physician Schema (Dr. Gaurav Bhargava)
       {
         "@type": "Physician",
-        "@id": "https://jointclinic.in/#physician",
+        "@id": "https://jointclinickanpur.com/#physician",
         name: "Dr. Gaurav Bhargava",
         jobTitle:
           "Best Orthopedic Doctor & Surgeon in Kanpur, Bone Specialist & Joint Replacement Surgeon",
         description:
           "Dr. Gaurav Bhargava is a senior consultant orthopedic surgeon, bone specialist, and knee replacement surgeon in Kanpur with 20+ years of clinical excellence (Ex-Senior Resident MAMC New Delhi), treating over 10,000 patients across Uttar Pradesh.",
-        image: "https://jointclinic.in/images/doctor/gaurav-bhargava.png",
+        image: "https://jointclinickanpur.com/images/doctor/gaurav-bhargava.png",
         telephone: PRIMARY_CONTACT.phone,
-        url: "https://jointclinic.in/about",
+        url: "https://jointclinickanpur.com/about",
         sameAs: [
           PRIMARY_CONTACT.instagram,
           PRIMARY_CONTACT.justdial,
@@ -133,8 +133,8 @@ export default function MedicalSchema() {
           },
         ],
         worksFor: [
-          { "@id": "https://jointclinic.in/#swaroop-nagar" },
-          { "@id": "https://jointclinic.in/#kidwai-nagar" },
+          { "@id": "https://jointclinickanpur.com/#swaroop-nagar" },
+          { "@id": "https://jointclinickanpur.com/#kidwai-nagar" },
         ],
         priceRange: "$$",
         aggregateRating: {
@@ -157,16 +157,16 @@ export default function MedicalSchema() {
       // 4. Joint Clinic — Swaroop Nagar (Orthopedic Clinic in Kanpur)
       {
         "@type": "MedicalClinic",
-        "@id": "https://jointclinic.in/#swaroop-nagar",
+        "@id": "https://jointclinickanpur.com/#swaroop-nagar",
         name: "Joint Clinic — Best Orthopedic Clinic in Kanpur",
         alternateName: "Joint Clinic Swaroop Nagar",
         description:
           "Kanpur's premier orthopedic clinic in Swaroop Nagar for joint replacement consultation, bone and joint specialist care, knee pain treatment, arthritis care, and PRP therapy.",
-        image: "https://jointclinic.in/images/logo.png",
-        logo: "https://jointclinic.in/images/logo.png",
+        image: "https://jointclinickanpur.com/images/logo.png",
+        logo: "https://jointclinickanpur.com/images/logo.png",
         telephone: PRIMARY_CONTACT.phone,
-        url: "https://jointclinic.in",
-        medicalDirector: { "@id": "https://jointclinic.in/#physician" },
+        url: "https://jointclinickanpur.com",
+        medicalDirector: { "@id": "https://jointclinickanpur.com/#physician" },
         priceRange: "$$",
         currenciesAccepted: "INR",
         paymentAccepted: "Cash, Credit Card, Debit Card, UPI, Net Banking, Health Insurance TPA",
@@ -194,7 +194,7 @@ export default function MedicalSchema() {
         availableService: TREATMENTS.map((t) => ({
           "@type": "MedicalProcedure",
           name: t.title,
-          url: `https://jointclinic.in/treatments/${t.slug}`,
+          url: `https://jointclinickanpur.com/treatments/${t.slug}`,
           description: t.shortDesc,
         })),
       },
@@ -202,15 +202,15 @@ export default function MedicalSchema() {
       // 5. Bhargava Medical & Trauma Centre (BMTC) — Orthopedic Hospital in Kanpur (Kidwai Nagar)
       {
         "@type": ["Hospital", "EmergencyService"],
-        "@id": "https://jointclinic.in/#kidwai-nagar",
+        "@id": "https://jointclinickanpur.com/#kidwai-nagar",
         name: "Bhargava Medical & Trauma Centre (BMTC) — Orthopedic Hospital in Kanpur",
         alternateName: "BMTC Orthopedic Hospital Kidwai Nagar",
         description:
           "24/7 Orthopedic Hospital in Kidwai Nagar, Kanpur with modular laminar airflow OTs, emergency bone fracture treatment, complex trauma surgery, and joint replacement by Dr. Gaurav Bhargava.",
-        image: "https://jointclinic.in/images/hospital/modular_ot.png",
+        image: "https://jointclinickanpur.com/images/hospital/modular_ot.png",
         telephone: PRIMARY_CONTACT.phone,
-        url: "https://jointclinic.in/contact",
-        medicalDirector: { "@id": "https://jointclinic.in/#physician" },
+        url: "https://jointclinickanpur.com/contact",
+        medicalDirector: { "@id": "https://jointclinickanpur.com/#physician" },
         priceRange: "$$",
         currenciesAccepted: "INR",
         paymentAccepted: "Cash, Credit Card, Debit Card, UPI, Health Insurance TPA, Ayushman Bharat",
@@ -265,7 +265,7 @@ export default function MedicalSchema() {
           ...TREATMENTS.map((t) => ({
             "@type": "MedicalProcedure",
             name: t.title,
-            url: `https://jointclinic.in/treatments/${t.slug}`,
+            url: `https://jointclinickanpur.com/treatments/${t.slug}`,
           })),
         ],
       },
@@ -273,7 +273,7 @@ export default function MedicalSchema() {
       // 6. Global High-Intent FAQ Schema (Targeting Top 20 Search Queries)
       {
         "@type": "FAQPage",
-        "@id": "https://jointclinic.in/#faq",
+        "@id": "https://jointclinickanpur.com/#faq",
         mainEntity: [
           {
             "@type": "Question",

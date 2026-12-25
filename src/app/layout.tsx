@@ -20,7 +20,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jointclinic.in"),
+  metadataBase: new URL("https://jointclinickanpur.com"),
   title: {
     default: "Best Orthopedic Doctor & Surgeon in Kanpur | Dr. Gaurav Bhargava | Joint Clinic",
     template: "%s | Best Orthopedic Doctor in Kanpur | Joint Clinic",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://jointclinic.in",
+    url: "https://jointclinickanpur.com",
     siteName: "Joint Clinic Kanpur — Dr. Gaurav Bhargava",
     title: "Best Orthopedic Doctor & Surgeon in Kanpur | Dr. Gaurav Bhargava",
     description:

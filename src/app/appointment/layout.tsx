@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     "Orthopedic Clinic in Kanpur",
   ],
   alternates: {
-    canonical: "https://jointclinic.in/appointment",
+    canonical: "https://jointclinickanpur.com/appointment",
   },
   openGraph: {
     title: "Book Orthopedic Consultation in Kanpur | Dr. Gaurav Bhargava",
     description:
       "Direct OPD consultation booking at Swaroop Nagar & BMTC Kidwai Nagar with Kanpur's leading orthopedic surgeon.",
-    url: "https://jointclinic.in/appointment",
+    url: "https://jointclinickanpur.com/appointment",
     siteName: "Joint Clinic Kanpur",
   },
 };

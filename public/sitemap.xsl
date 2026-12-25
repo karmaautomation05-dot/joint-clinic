@@ -419,9 +419,9 @@
               Official indexed sitemap for search engines (Google, Bing, Yahoo) and AI search engines (Perplexity, ChatGPT Search, Claude, Gemini). It outlines all verified URLs, consultation categories, procedure guides, and rehabilitation protocols by Dr. Gaurav Bhargava in Kanpur.
             </p>
             <div class="nav-actions">
-              <a href="https://jointclinic.in/" class="btn-home">← Return to Website</a>
-              <a href="https://jointclinic.in/appointment" class="btn-secondary">Book Consultation</a>
-              <a href="https://jointclinic.in/llms.txt" class="btn-secondary">AI Discovery (llms.txt)</a>
+              <a href="https://jointclinickanpur.com/" class="btn-home">← Return to Website</a>
+              <a href="https://jointclinickanpur.com/appointment" class="btn-secondary">Book Consultation</a>
+              <a href="https://jointclinickanpur.com/llms.txt" class="btn-secondary">AI Discovery (llms.txt)</a>
             </div>
           </div>
 

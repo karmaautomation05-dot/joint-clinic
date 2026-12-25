@@ -40,13 +40,13 @@ export const metadata: Metadata = {
     "Orthopedic Doctor Near Me",
   ],
   alternates: {
-    canonical: "https://jointclinic.in/contact",
+    canonical: "https://jointclinickanpur.com/contact",
   },
   openGraph: {
     title: "Best Orthopedic Clinic & Hospital in Kanpur | Dr. Gaurav Bhargava",
     description:
       "Looking for an orthopedic doctor near me in Kanpur? Visit Dr. Gaurav Bhargava at Joint Clinic Swaroop Nagar & BMTC Orthopedic Hospital Kidwai Nagar. Call +91 73090 38872.",
-    url: "https://jointclinic.in/contact",
+    url: "https://jointclinickanpur.com/contact",
     images: [
       {
         url: "/images/doctor/gaurav-bhargava.png",
@@ -75,19 +75,19 @@ export default function ContactPage() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://jointclinic.in",
+            item: "https://jointclinickanpur.com",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Contact",
-            item: "https://jointclinic.in/contact",
+            item: "https://jointclinickanpur.com/contact",
           },
         ],
       },
       {
         "@type": "ContactPage",
-        "@id": "https://jointclinic.in/contact#webpage",
+        "@id": "https://jointclinickanpur.com/contact#webpage",
         name: "Best Orthopedic Clinic & Hospital in Kanpur — Dr. Gaurav Bhargava",
         description:
           "Looking for an orthopedic doctor near me or bone specialist in Kanpur? Clinic timings, addresses, phone numbers, and directions for Joint Clinic Swaroop Nagar and BMTC Orthopedic Hospital Kidwai Nagar.",

@@ -17,8 +17,8 @@ User-Agent: DuckAssistBot
 User-Agent: cohere-ai
 Allow: /
 
-Host: https://jointclinic.in
-Sitemap: https://jointclinic.in/sitemap.xml
+Host: https://jointclinickanpur.com
+Sitemap: https://jointclinickanpur.com/sitemap.xml
 # AI Knowledge Graph & LLM Endpoints:
-# https://jointclinic.in/llms.txt
-# https://jointclinic.in/llms-full.txt
+# https://jointclinickanpur.com/llms.txt
+# https://jointclinickanpur.com/llms-full.txt

@@ -54,12 +54,12 @@ export const metadata: Metadata = {
     "Joint Clinic Kanpur",
   ],
   alternates: {
-    canonical: "https://jointclinic.in/recovery-guide",
+    canonical: "https://jointclinickanpur.com/recovery-guide",
   },
   openGraph: {
     title: "Patient Recovery Guides | Joint Clinic Kanpur",
     description: "Reassuring, step-by-step patient recovery timelines by Dr. Gaurav Bhargava.",
-    url: "https://jointclinic.in/recovery-guide",
+    url: "https://jointclinickanpur.com/recovery-guide",
     siteName: "Joint Clinic Kanpur",
     locale: "en_IN",
     type: "website",
@@ -77,19 +77,19 @@ export default function RecoveryGuideIndexPage() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://jointclinic.in",
+            item: "https://jointclinickanpur.com",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Recovery Guide",
-            item: "https://jointclinic.in/recovery-guide",
+            item: "https://jointclinickanpur.com/recovery-guide",
           },
         ],
       },
       {
         "@type": "MedicalWebPage",
-        "@id": "https://jointclinic.in/recovery-guide#webpage",
+        "@id": "https://jointclinickanpur.com/recovery-guide#webpage",
         name: "Patient Recovery Guides & Rehabilitation Milestones | Joint Clinic Kanpur",
         description:
           "Step-by-step patient recovery timelines for Knee, Hip, Sports/ACL, Shoulder, Spine, PRP, and Trauma Care by Dr. Gaurav Bhargava in Kanpur.",
@@ -100,13 +100,13 @@ export default function RecoveryGuideIndexPage() {
             position: idx + 1,
             name: guide.title,
             description: guide.overview,
-            url: `https://jointclinic.in/recovery-guide/${guide.id}`,
+            url: `https://jointclinickanpur.com/recovery-guide/${guide.id}`,
           })),
         },
       },
       {
         "@type": "FAQPage",
-        "@id": "https://jointclinic.in/recovery-guide#faq",
+        "@id": "https://jointclinickanpur.com/recovery-guide#faq",
         mainEntity: [
           {
             "@type": "Question",

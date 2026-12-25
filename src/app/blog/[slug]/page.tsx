@@ -37,12 +37,12 @@ export async function generateMetadata({
     title: `${post.title} | Dr. Gaurav Bhargava`,
     description: post.excerpt,
     alternates: {
-      canonical: `https://jointclinic.in/blog/${slug}`,
+      canonical: `https://jointclinickanpur.com/blog/${slug}`,
     },
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      url: `https://jointclinic.in/blog/${slug}`,
+      url: `https://jointclinickanpur.com/blog/${slug}`,
       type: "article",
       publishedTime: post.date,
       authors: [post.author],
@@ -122,37 +122,37 @@ export default async function BlogPostPage({
     "@graph": [
       {
         "@type": ["BlogPosting", "MedicalWebPage"],
-        "@id": `https://jointclinic.in/blog/${post.slug}#article`,
+        "@id": `https://jointclinickanpur.com/blog/${post.slug}#article`,
         headline: post.title,
         description: post.excerpt,
         image: post.image.startsWith("http")
           ? post.image
-          : `https://jointclinic.in${post.image}`,
+          : `https://jointclinickanpur.com${post.image}`,
         datePublished: post.date,
         author: {
           "@type": "Person",
           name: post.author,
-          url: "https://jointclinic.in/about",
-          "@id": "https://jointclinic.in/#physician",
+          url: "https://jointclinickanpur.com/about",
+          "@id": "https://jointclinickanpur.com/#physician",
         },
         reviewedBy: {
           "@type": "Physician",
           name: "Dr. Gaurav Bhargava",
           jobTitle: "Senior Consultant Orthopedic Surgeon & Bone Specialist",
-          url: "https://jointclinic.in/about",
-          "@id": "https://jointclinic.in/#physician",
+          url: "https://jointclinickanpur.com/about",
+          "@id": "https://jointclinickanpur.com/#physician",
         },
         publisher: {
           "@type": "Organization",
           name: "Joint Clinic Kanpur",
           logo: {
             "@type": "ImageObject",
-            url: "https://jointclinic.in/images/logo.png",
+            url: "https://jointclinickanpur.com/images/logo.png",
           },
         },
         mainEntityOfPage: {
           "@type": "WebPage",
-          "@id": `https://jointclinic.in/blog/${post.slug}`,
+          "@id": `https://jointclinickanpur.com/blog/${post.slug}`,
         },
       },
       {
@@ -162,19 +162,19 @@ export default async function BlogPostPage({
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://jointclinic.in",
+            item: "https://jointclinickanpur.com",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Blog",
-            item: "https://jointclinic.in/blog",
+            item: "https://jointclinickanpur.com/blog",
           },
           {
             "@type": "ListItem",
             position: 3,
             name: post.title,
-            item: `https://jointclinic.in/blog/${post.slug}`,
+            item: `https://jointclinickanpur.com/blog/${post.slug}`,
           },
         ],
       },
