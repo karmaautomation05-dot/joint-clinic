@@ -7,6 +7,8 @@ export interface BlogPost {
   bodyPart?: string;
   author: string;
   authorRole: string;
+  /** Set when the author wrote the article but no separate medical review is recorded. */
+  authoredOnly?: boolean;
   date: string;
   readTime: string;
   image: string;
@@ -21,8 +23,9 @@ export const BLOG_POSTS: BlogPost[] = [
       "excerpt": "A meniscus tear can cause knee pain, swelling, catching, or difficulty moving the joint. Learn how meniscus injuries occur, how they are assessed, and what treatment options may be considered.",
       "category": "Knee & Joint Health",
       "bodyPart": "Knee",
-      "author": "Joint Clinic Kanpur",
-      "authorRole": "Patient Education",
+      "author": "Dr. Gaurav Bhargava",
+      "authorRole": "Consultant Joint Replacement & Orthopaedic Surgeon",
+      "authoredOnly": true,
       "date": "Dec 25, 2026",
       "readTime": "7 min read",
       "image": "/images/blogs/meniscus-tear-symptoms-diagnosis-treatment.png",

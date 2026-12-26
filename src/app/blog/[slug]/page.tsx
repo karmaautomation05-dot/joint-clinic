@@ -135,13 +135,15 @@ export default async function BlogPostPage({
           url: "https://jointclinickanpur.com/about",
           "@id": "https://jointclinickanpur.com/#physician",
         },
-        reviewedBy: {
-          "@type": "Physician",
-          name: "Dr. Gaurav Bhargava",
-          jobTitle: "Senior Consultant Orthopedic Surgeon & Bone Specialist",
-          url: "https://jointclinickanpur.com/about",
-          "@id": "https://jointclinickanpur.com/#physician",
-        },
+        ...(!post.authoredOnly && {
+          reviewedBy: {
+            "@type": "Physician",
+            name: "Dr. Gaurav Bhargava",
+            jobTitle: "Senior Consultant Orthopedic Surgeon & Bone Specialist",
+            url: "https://jointclinickanpur.com/about",
+            "@id": "https://jointclinickanpur.com/#physician",
+          },
+        }),
         publisher: {
           "@type": "Organization",
           name: "Joint Clinic Kanpur",
@@ -255,7 +257,7 @@ export default async function BlogPostPage({
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-sans aeo-answer">
-                {post.excerpt} Medically reviewed and authored by <strong>Dr. Gaurav Bhargava</strong> (MBBS, MS Orthopaedics, Ex-SR Maulana Azad Medical College, New Delhi), Senior Consultant Orthopedic Surgeon at Joint Clinic (Swaroop Nagar) &amp; BMTC Hospital (Kidwai Nagar), Kanpur.
+                {post.excerpt} {post.authoredOnly ? "Authored by" : "Medically reviewed and authored by"} <strong>Dr. Gaurav Bhargava</strong> (MBBS, MS Orthopaedics, Ex-SR Maulana Azad Medical College, New Delhi), Senior Consultant Orthopedic Surgeon at Joint Clinic (Swaroop Nagar) &amp; BMTC Hospital (Kidwai Nagar), Kanpur.
               </p>
             </div>
 
@@ -277,7 +279,7 @@ export default async function BlogPostPage({
                 />
               </div>
               <div>
-                <p className="text-[11px] sm:text-xs text-slate-500">Article clinically authored &amp; reviewed by</p>
+                <p className="text-[11px] sm:text-xs text-slate-500">{post.authoredOnly ? "Article authored by" : "Article clinically authored & reviewed by"}</p>
                 <h4 className="text-sm sm:text-base font-serif font-bold text-slate-900">{post.author}</h4>
                 <p className="text-[11px] sm:text-xs text-brand-700 font-semibold">{post.authorRole}</p>
               </div>
